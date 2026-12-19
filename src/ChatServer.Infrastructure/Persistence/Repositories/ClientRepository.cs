@@ -60,6 +60,15 @@ internal sealed class ClientRepository(ChatServerDbContext ctx) : IClientReposit
             .ToListAsync(ct);
     }
 
+    public async Task<IReadOnlyCollection<Client>> GetByUserIdAsync(Guid userId, CancellationToken ct = default)
+    {
+        return await ctx.Client
+            .Where(c => c.UserId == userId)
+            .Include(c => c.Connections)
+            .Include(c => c.Media)
+            .ToListAsync(ct);
+    }
+
     public void Delete(Client entity)
     {
         ctx.Client.Remove(entity);

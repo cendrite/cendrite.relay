@@ -10,4 +10,6 @@ public interface IClientRepository : IRepository<Client>
     Task<IReadOnlyCollection<Client>> GetWithExpiredMediaAsync(DateTime cutoff, int batchCount, CancellationToken ct = default);
 
     Task<IReadOnlyCollection<Client>> GetActiveByUserIdAsync(Guid userId, CancellationToken ct = default);
+
+    Task<IReadOnlyCollection<Client>> GetByUserIdAsync(Guid userId, CancellationToken ct = default);
 }
