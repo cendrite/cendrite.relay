@@ -29,6 +29,12 @@ internal static class JobExtensions
                     .StartNow()
                     .WithSimpleSchedule(schedule => schedule.WithIntervalInHours(1).RepeatForever()));
 
+            var purgeRevokedClientsJobKey = new JobKey($"{nameof(PurgeRevokedClientsJob)}-{assembly.GetName()}");
+
+            configure.AddJob<PurgeRevokedClientsJob>(purgeRevokedClientsJobKey)
+                .AddTrigger(trigger => trigger.ForJob(purgeRevokedClientsJobKey)
+                    .WithCronSchedule("0 0 1 * * ?"));
+
             configure.UsePersistentStore(store =>
             {
                 store.UsePostgres(options =>
