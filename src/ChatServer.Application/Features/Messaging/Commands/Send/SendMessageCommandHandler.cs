@@ -66,6 +66,12 @@ public sealed class SendMessageCommandHandler(
             return;
         }
 
+        if (item.Recipient.Deleted is not null)
+        {
+            logger.LogWarning("Recipient client is deleted for message {MessageId}", item.ChatMessage.Id);
+            return;
+        }
+
         item.Recipient?.AddChatMessage(item.ChatMessage);
     }
 
