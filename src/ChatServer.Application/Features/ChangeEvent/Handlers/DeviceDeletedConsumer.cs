@@ -34,6 +34,8 @@ public sealed class DeviceDeletedConsumer(
                 "Client deleted",
                 new ClientDeletedEvent(client.ConnectionId)), ctx.CancellationToken);
 
+            client.SetDelete();
+
             await unitOfWork.SaveChangesAsync(ctx.CancellationToken);
         }
         catch (Exception ex)
