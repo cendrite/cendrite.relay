@@ -12,7 +12,6 @@ namespace ChatServer.Application.Features.ChangeEvent.Handlers;
 public sealed class UserDeletedConsumer(
     IChangeEventNotifier notifier,
     IClientRepository clientRepository,
-    IMediaService mediaService,
     IUnitOfWork unitOfWork,
     ILogger<UserDeletedConsumer> logger)
     : IConsumer<UserDeletedMessage>
@@ -36,10 +35,6 @@ public sealed class UserDeletedConsumer(
                         "Client deleted",
                         new ClientDeletedEvent(client.ConnectionId)), ct);
                 }
-
-                foreach (var media in client.Media)
-                    mediaService.Delete(media.MediaId);
-
                 clientRepository.Delete(client);
             }
 

@@ -9,7 +9,6 @@ namespace ChatServer.Infrastructure.Jobs;
 [DisallowConcurrentExecution]
 internal sealed class PurgeRevokedClientsJob(
     ChatServerDbContext context,
-    IBlobStore blobStore,
     ILogger<PurgeRevokedClientsJob> logger)
     : IJob
 {
@@ -51,9 +50,6 @@ internal sealed class PurgeRevokedClientsJob(
 
         foreach (var client in clients)
         {
-            foreach (var media in client.Media)
-                blobStore.Delete(media.MediaId);
-
             context.Client.Remove(client);
         }
 

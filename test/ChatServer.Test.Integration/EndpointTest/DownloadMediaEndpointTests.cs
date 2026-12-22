@@ -89,9 +89,9 @@ public class DownloadMediaEndpointTest(
         await Db.SaveChangesAsync();
 
         const string mediaId = "test-media-id";
-        await StoreBlobAsync(mediaId, "Test media content");
         testClient.AddMedia(new Domain.Entities.Media(mediaId, testClient.Id, testClient.ConnectionId, 1024));
         await Db.SaveChangesAsync();
+        await StoreBlobAsync(mediaId, "Test media content");
 
         var httpClient = CreateClient(testClient.Id.ToString());
 
@@ -108,6 +108,14 @@ public class DownloadMediaEndpointTest(
 
     private async Task StoreBlobAsync(string mediaId, string content)
     {
+        if (!await Db.Media.AnyAsync(m => m.MediaId == mediaId))
+        {
+            var owner = new Domain.Aggregates.Client(Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid());
+            owner.AddMedia(new Domain.Entities.Media(mediaId, owner.Id, owner.ConnectionId, content.Length));
+            Db.Client.Add(owner);
+            await Db.SaveChangesAsync();
+        }
+
         var stream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(content));
         await _mediaService.StoreAsync(mediaId, stream, CancellationToken.None);
     }

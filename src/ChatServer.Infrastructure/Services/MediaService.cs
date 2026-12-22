@@ -10,7 +10,5 @@ internal sealed class MediaService(IBlobStore blobStore) : IMediaService
         Stream content,
         CancellationToken ct = default) => await blobStore.PutAsync(id, content, ct);
 
-    public void Delete(string id) => blobStore.Delete(id);
-
-    public Stream Get(string id) => blobStore.Open(id);
+    public Task<Stream> GetAsync(string id, CancellationToken ct = default) => blobStore.OpenAsync(id, ct);
 }

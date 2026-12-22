@@ -5,6 +5,7 @@ using ChatServer.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Npgsql;
 
 namespace ChatServer.Infrastructure.Extensions;
 
@@ -23,6 +24,10 @@ internal static class PersistenceExtensions
                     sqlOptions.EnableRetryOnFailure();
                 });
         });
+
+        services.AddSingleton(_ => NpgsqlDataSource.Create(
+            configuration.GetConnectionString(ConnectionStringName)
+            ?? throw new InvalidOperationException($"Missing connection string {ConnectionStringName}")));
 
         services.AddRepositories();
     }

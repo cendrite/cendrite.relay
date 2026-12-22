@@ -8,7 +8,6 @@ namespace ChatServer.Infrastructure.Jobs;
 [DisallowConcurrentExecution]
 internal sealed class MediaRetentionJob(
     IClientRepository clientRepository,
-    IBlobStore blobStore,
     IUnitOfWork unitOfWork,
     ILogger<MediaRetentionJob> logger)
     : IJob
@@ -33,7 +32,6 @@ internal sealed class MediaRetentionJob(
 
                 foreach (var media in expired)
                 {
-                    blobStore.Delete(media.MediaId);
                     client.RemoveMedia(media);
                 }
 

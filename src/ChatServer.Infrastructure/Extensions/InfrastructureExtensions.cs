@@ -35,6 +35,5 @@ public static class InfrastructureExtensions
             .ValidateDataAnnotations()
             .ValidateOnStart();
         svc.Configure<RabbitMqSettings>(cfg.GetSection("RabbitMq"));
-        svc.Configure<BlobStoreSettings>(cfg.GetSection("BlobStore"));
     }
 }

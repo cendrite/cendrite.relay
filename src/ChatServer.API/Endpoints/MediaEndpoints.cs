@@ -56,8 +56,8 @@ internal sealed class MediaEndpoints : IEndpoint
 
             try
             {
-                var stream = mediaSvc.Get(id);
-                return Results.File(stream, "application/octet-stream", enableRangeProcessing: true);
+                var stream = await mediaSvc.GetAsync(id, ct);
+                return Results.File(stream, "application/octet-stream");
             }
             catch (Exception ex)
             {
