@@ -126,7 +126,9 @@ public class UploadMediaEndpointTests(
     {
         // Arrange
         var testClient = new Domain.Aggregates.Client(Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid());
-        testClient.AddMedia(new Domain.Entities.Media(Guid.NewGuid().ToString(), testClient.Id, testClient.ConnectionId, 1024L * 1024 * 1024));
+        var existing = new Domain.Entities.Media(Guid.NewGuid().ToString(), testClient.Id, testClient.ConnectionId, 1024L * 1024 * 1024);
+        existing.SetCreated();
+        testClient.AddMedia(existing);
         Db.Client.Add(testClient);
         await Db.SaveChangesAsync();
 

@@ -91,7 +91,9 @@ public class DownloadMediaEndpointTest(
         await Db.SaveChangesAsync();
 
         var mediaId = Guid.NewGuid().ToString();
-        testClient.AddMedia(new Domain.Entities.Media(mediaId, testClient.Id, testClient.ConnectionId, 1024));
+        var media = new Domain.Entities.Media(mediaId, testClient.Id, testClient.ConnectionId, 1024);
+        media.SetCreated();
+        testClient.AddMedia(media);
         await Db.SaveChangesAsync();
         await StoreBlobAsync(mediaId, "Test media content");
 
@@ -113,7 +115,9 @@ public class DownloadMediaEndpointTest(
         if (!await Db.Media.AnyAsync(m => m.MediaId == mediaId))
         {
             var owner = new Domain.Aggregates.Client(Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid());
-            owner.AddMedia(new Domain.Entities.Media(mediaId, owner.Id, owner.ConnectionId, content.Length));
+            var media = new Domain.Entities.Media(mediaId, owner.Id, owner.ConnectionId, content.Length);
+            media.SetCreated();
+            owner.AddMedia(media);
             Db.Client.Add(owner);
             await Db.SaveChangesAsync();
         }
