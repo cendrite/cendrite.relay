@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Http.Connections;
 using System.Reflection;
 using ChatServer.API.Extensions;
 using ChatServer.API.Hubs;
@@ -82,8 +83,16 @@ app.MapScalarApiReference(options =>
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapHub<ChangeEventHub>("change-eventhub", options => options.CloseOnAuthenticationExpiration = true);
-app.MapHub<MessageHub>("message-hub", options => options.CloseOnAuthenticationExpiration = true);
+app.MapHub<ChangeEventHub>("change-eventhub", options =>
+{
+    options.CloseOnAuthenticationExpiration = true;
+    options.Transports = HttpTransportType.WebSockets;
+});
+app.MapHub<MessageHub>("message-hub", options =>
+{
+    options.CloseOnAuthenticationExpiration = true;
+    options.Transports = HttpTransportType.WebSockets;
+});
 
 var logger = app.Services.GetRequiredService<ILogger<Program>>();
 
