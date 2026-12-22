@@ -25,7 +25,6 @@ public class MediaRetentionJobTest : IntegrationTestbase
 
         _sut = new MediaRetentionJob(
             scope.ServiceProvider.GetRequiredService<IClientRepository>(),
-            scope.ServiceProvider.GetRequiredService<IBlobStore>(),
             scope.ServiceProvider.GetRequiredService<IUnitOfWork>(),
             NullLogger<MediaRetentionJob>.Instance);
     }
@@ -35,6 +34,7 @@ public class MediaRetentionJobTest : IntegrationTestbase
         var media = new Domain.Entities.Media(Guid.NewGuid().ToString(), client.Id, client.ConnectionId, 4);
         client.AddMedia(media);
         Db.Entry(media).Property(m => m.Created).CurrentValue = created;
+        await Db.SaveChangesAsync();
         await _mediaService.StoreAsync(media.MediaId, new MemoryStream("blob"u8.ToArray()));
         return media;
     }
@@ -60,10 +60,10 @@ public class MediaRetentionJobTest : IntegrationTestbase
         var stored = await Db.Media.AsNoTracking().Where(m => m.ClientId == client.Id).ToListAsync();
         stored.Should().ContainSingle(m => m.MediaId == recent.MediaId);
 
-        var getExpired = () => _mediaService.Get(expired.MediaId);
-        getExpired.Should().Throw<FileNotFoundException>();
+        var getExpired = () => _mediaService.GetAsync(expired.MediaId);
+        await getExpired.Should().ThrowAsync<FileNotFoundException>();
 
-        await using var recentBlob = _mediaService.Get(recent.MediaId);
+        await using var recentBlob = await _mediaService.GetAsync(recent.MediaId);
         recentBlob.Should().NotBeNull();
     }
 

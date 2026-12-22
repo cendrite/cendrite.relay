@@ -43,7 +43,7 @@ public class UploadMediaEndpointTests(
         client!.Media.Should().ContainSingle(m => m.MediaId == mediaId && m.ClientId == testClient.Id);
         client.Media.First(m => m.MediaId == mediaId).Status.Should().Be(MediaStatus.Pending);
         client.Media.First(m => m.MediaId == mediaId).SenderId.Should().Be(testClient.ConnectionId);
-        await using var storedMediaStream = _mediaService.Get(mediaId);
+        await using var storedMediaStream = await _mediaService.GetAsync(mediaId);
         using var reader = new StreamReader(storedMediaStream);
         (await reader.ReadToEndAsync()).Should().Be("Test media content");
     }
@@ -100,7 +100,7 @@ public class UploadMediaEndpointTests(
         var mediaId = await ReadMediaIdAsync(response);
         mediaId.Should().NotBe(existingMediaId);
 
-        await using var storedMediaStream = _mediaService.Get(existingMediaId);
+        await using var storedMediaStream = await _mediaService.GetAsync(existingMediaId);
         using var reader = new StreamReader(storedMediaStream);
         (await reader.ReadToEndAsync()).Should().Be("original content");
     }

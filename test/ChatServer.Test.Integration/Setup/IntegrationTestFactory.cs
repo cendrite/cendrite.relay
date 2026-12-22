@@ -1,3 +1,4 @@
+using Npgsql;
 ﻿using ChatServer.Infrastructure.Settings;
 using ChatServer.Test.Integration.Setup.Authentication;
 using DotNet.Testcontainers.Builders;
@@ -19,7 +20,6 @@ namespace ChatServer.Test.Integration.Setup;
 public class IntegrationTestFactory<TProgram, TDbContext> : WebApplicationFactory<TProgram>, IAsyncLifetime
     where TProgram : class where TDbContext : DbContext
 {
-    private readonly string StorageDirectory = Path.Combine(Directory.GetCurrentDirectory());
 
     private readonly PostgreSqlContainer _dbContainer = new PostgreSqlBuilder("postgres:latest")
         .WithCleanUp(true)
@@ -83,27 +83,11 @@ public class IntegrationTestFactory<TProgram, TDbContext> : WebApplicationFactor
                 options.Password = "test-password";
             });
 
-            SetupBlobstore(services);
+            services.RemoveAll<NpgsqlDataSource>();
+            services.AddSingleton(_ => NpgsqlDataSource.Create(_dbContainer.GetConnectionString()));
         });
     }
 
-    private void SetupBlobstore(IServiceCollection services)
-    {
-        Directory.CreateDirectory(StorageDirectory);
-
-        services.RemoveAll(typeof(IConfigureOptions<BlobStoreSettings>));
-
-        var inMemorySettings = new Dictionary<string, string>
-        {
-            { "BlobStore:Root",  StorageDirectory }
-        };
-
-        var configuration = new ConfigurationBuilder()
-            .AddInMemoryCollection(inMemorySettings!)
-            .Build();
-
-        services.Configure<BlobStoreSettings>(configuration.GetSection("BlobStore"));
-    }
 
     public async Task InitializeAsync()
     {
