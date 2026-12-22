@@ -30,7 +30,10 @@ public static class InfrastructureExtensions
 
     private static void ConfigureSettings(this IServiceCollection svc, IConfiguration cfg)
     {
-        svc.Configure<ValkeySettings>(cfg.GetSection("Valkey"));
+        svc.AddOptions<ValkeySettings>()
+            .Bind(cfg.GetSection("Valkey"))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
         svc.Configure<RabbitMqSettings>(cfg.GetSection("RabbitMq"));
         svc.Configure<BlobStoreSettings>(cfg.GetSection("BlobStore"));
     }

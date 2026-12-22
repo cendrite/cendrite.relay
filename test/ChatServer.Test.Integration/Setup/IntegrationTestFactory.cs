@@ -27,7 +27,7 @@ public class IntegrationTestFactory<TProgram, TDbContext> : WebApplicationFactor
 
     private const int ValkeyPort = 6976;
     private readonly IContainer _valkeyContainer = new ContainerBuilder("valkey/valkey:latest")
-        .WithEnvironment("ALLOW_EMPTY_PASSWORD", "yes")
+        .WithCommand("valkey-server", "--user", "default", "off", "--user", "relay", "on", ">test-password", "~*", "&*", "+@all")
         .WithExposedPort(ValkeyPort)
         .WithPortBinding(ValkeyPort, 6379)
         .WithCleanUp(true)
@@ -79,6 +79,8 @@ public class IntegrationTestFactory<TProgram, TDbContext> : WebApplicationFactor
             {
                 options.Host = "localhost"; // The test container's host
                 options.Port = ValkeyPort; // The mapped port for the Valkey container
+                options.User = "relay";
+                options.Password = "test-password";
             });
 
             SetupBlobstore(services);
