@@ -17,7 +17,7 @@ public class DownloadMediaEndpointTest(
     public async Task DownloadMedia_Should_ReturnFileStream_WhenBlobExists()
     {
         // Arrange
-        const string mediaId = "test-media-id";
+        var mediaId = Guid.NewGuid().ToString();
         await StoreBlobAsync(mediaId, "Test media content");
 
         var httpClient = CreateClient(Guid.NewGuid().ToString());
@@ -66,13 +66,15 @@ public class DownloadMediaEndpointTest(
     public async Task DownloadMedia_Should_ReturnCorrectFile_WhenMultipleBlobsExist()
     {
         // Arrange
-        await StoreBlobAsync("media-one", "content-one");
-        await StoreBlobAsync("media-two", "content-two");
+        var mediaOne = Guid.NewGuid().ToString();
+        var mediaTwo = Guid.NewGuid().ToString();
+        await StoreBlobAsync(mediaOne, "content-one");
+        await StoreBlobAsync(mediaTwo, "content-two");
 
         var httpClient = CreateClient(Guid.NewGuid().ToString());
 
         // Act
-        var response = await httpClient.GetAsync("/api/media?id=media-one");
+        var response = await httpClient.GetAsync($"/api/media?id={mediaOne}");
 
         // Assert
         response.EnsureSuccessStatusCode();
@@ -88,7 +90,7 @@ public class DownloadMediaEndpointTest(
         Db.Client.Add(testClient);
         await Db.SaveChangesAsync();
 
-        const string mediaId = "test-media-id";
+        var mediaId = Guid.NewGuid().ToString();
         testClient.AddMedia(new Domain.Entities.Media(mediaId, testClient.Id, testClient.ConnectionId, 1024));
         await Db.SaveChangesAsync();
         await StoreBlobAsync(mediaId, "Test media content");
