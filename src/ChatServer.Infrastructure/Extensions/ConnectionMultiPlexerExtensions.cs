@@ -11,7 +11,6 @@ internal static class ConnectionMultiPlexerExtensions
 {
     internal static void AddConnectionMultiplexer(this IServiceCollection services, IConfiguration configuration)
     {
-        services.Configure<ValkeySettings>(configuration.GetSection("Valkey"));
 
         services.AddSingleton<IConnectionMultiplexer>(provider =>
         {
@@ -26,6 +25,8 @@ internal static class ConnectionMultiPlexerExtensions
             {
                 AbortOnConnectFail = false,
                 EndPoints = { $"{valkeySettings.Host}:{valkeySettings.Port}" },
+                User = valkeySettings.User,
+                Password = valkeySettings.Password,
                 ChannelPrefix = RedisChannel.Literal("Cendrite.ChatServer.API_"),
             };
 

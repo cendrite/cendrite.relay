@@ -3,6 +3,8 @@ using ChatServer.API.Extensions;
 using ChatServer.API.Hubs;
 using ChatServer.Application.Extensions;
 using ChatServer.Infrastructure.Extensions;
+using ChatServer.Infrastructure.Persistence.Context;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Scalar.AspNetCore;
 
 #pragma warning disable ASP0027 // Unnecessary public Program class declaration
@@ -46,11 +48,17 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddEndpoints();
 
+builder.Services.AddHealthChecks()
+    .AddDbContextCheck<ChatServerDbContext>(tags: ["ready"]);
+
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
 app.RegisterMinimalEndpoints();
+
+app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false }).AllowAnonymous();
+app.MapHealthChecks("/health/ready", new HealthCheckOptions { Predicate = check => check.Tags.Contains("ready") }).AllowAnonymous();
 
 if (env.IsProduction())
 {
