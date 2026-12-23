@@ -70,15 +70,17 @@ if (env.IsProduction())
 app.UseCors("AllowElectron");
 
 
-app.MapOpenApi();
-
-app.MapScalarApiReference(options =>
+if (app.Environment.IsDevelopment())
 {
-    options.WithTitle("Keystore.API V1")
-        .WithTheme(ScalarTheme.Purple)
-        .HideDarkModeToggle()
-        .WithDefaultHttpClient(ScalarTarget.JavaScript, ScalarClient.Axios);
-});
+    app.MapOpenApi();
+    app.MapScalarApiReference(options =>
+    {
+        options.WithTitle("Keystore.API V1")
+            .WithTheme(ScalarTheme.Purple)
+            .HideDarkModeToggle()
+            .WithDefaultHttpClient(ScalarTarget.JavaScript, ScalarClient.Axios);
+    });
+}
 
 app.UseAuthentication();
 app.UseAuthorization();
