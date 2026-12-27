@@ -18,6 +18,8 @@ public static class AuthenticationExtensions
         var audience = configuration["Jwt:Audience"] 
             ?? throw new NotImplementedException("MISSING VALUE IN JWT SETTINGS Jwt:Audience");
 
+        AppContext.SetSwitch("Switch.Microsoft.IdentityModel.UpdateConfigAsBlocking", true);
+
         services.AddAuthentication().AddJwtBearer(options =>
         {
             options.RequireHttpsMetadata = false;
