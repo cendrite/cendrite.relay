@@ -9,6 +9,8 @@ using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Scalar.AspNetCore;
 
 #pragma warning disable ASP0027 // Unnecessary public Program class declaration
+AppContext.SetSwitch("Switch.Microsoft.IdentityModel.UpdateConfigAsBlocking", true);
+
 var builder = WebApplication.CreateBuilder(args);
 
 var env = builder.Environment;
