@@ -1,3 +1,4 @@
+using ChatServer.Application.Diagnostics;
 using MassTransit.Logging;
 using MassTransit.Monitoring;
 using Npgsql;
@@ -32,6 +33,7 @@ public static class ObservabilityExtensions
                 .AddAspNetCoreInstrumentation()
                 .AddHttpClientInstrumentation()
                 .AddMeter(InstrumentationOptions.MeterName)
+                .AddMeter(RelayMetrics.MeterName)
                 .AddOtlpExporter());
     }
 
