@@ -24,6 +24,7 @@ internal static class MassTransitExtensions
     {
         services.AddMassTransit(x =>
         {
+            x.SetEndpointNameFormatter(new DefaultEndpointNameFormatter("Relay-", false));
             x.AddConsumers(consumerAssembly);
 
             x.UsingRabbitMq((context, cfg) =>
