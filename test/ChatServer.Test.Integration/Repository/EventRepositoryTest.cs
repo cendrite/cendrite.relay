@@ -48,7 +48,7 @@ public class EventRepositoryTest : IntegrationTestbase
 
     private Event Event(Guid recipientId, DateTime created, string title = "title", string data = """{"tag":"friend#1234"}""")
     {
-        var evt = new Event(Guid.NewGuid(), recipientId, "FriendRequestSent", title, "description", created, data);
+        var evt = new Event(Guid.NewGuid(), recipientId, "DeviceAdded", title, "description", created, data);
         _created[evt.Id] = created;
         return evt;
     }

@@ -17,7 +17,7 @@ public static class InfrastructureExtensions
         svc.ConfigureSettings(cfg);
         svc.AddPersistence(cfg, asm);
         svc.AddConnectionMultiplexer(cfg);
-        svc.AddMassTransitWithRabbitMq(typeof(FriendDeletedConsumer).Assembly);
+        svc.AddMassTransitWithRabbitMq(typeof(UserDeletedConsumer).Assembly);
         svc.AddValkey();
         svc.AddServices();
     }
