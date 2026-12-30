@@ -2,19 +2,8 @@
 
 public enum ChangeEventType
 {
-    AvatarChanged,
-    DisplayNameChanged,
-    StatusChanged,
-    FriendRequestSent,
-    FriendRequestAccepted,
-    FriendRequestRejected,
-    FriendRemoved,
-    UserBlocked,
-    UserUnblocked,
-    UserLoggedOut,
-    UserLoggedIn,
-    Deleted,
-    DeviceAdded,
-    DeviceLinkRequested,
-    AccountKeyRotated,
+    Deleted = 11,
+    DeviceAdded = 12,
+    DeviceLinkRequested = 13,
+    AccountKeyRotated = 14,
 }

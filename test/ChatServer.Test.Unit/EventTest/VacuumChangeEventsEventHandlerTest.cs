@@ -41,7 +41,7 @@ public class VacuumChangeEventsEventHandlerTest
     private Event Event() => new(
         Guid.NewGuid(),
         _connectionId,
-        ChangeEventType.FriendRequestSent.ToString(),
+        ChangeEventType.DeviceAdded.ToString(),
         "FriendRequest",
         "Received a friend request",
         DateTime.UtcNow.AddMinutes(-5),
@@ -112,7 +112,7 @@ public class VacuumChangeEventsEventHandlerTest
         // Assert
         sent.Should().NotBeNull();
         sent!.Id.Should().Be(pending.Id);
-        sent.Type.Should().Be(ChangeEventType.FriendRequestSent);
+        sent.Type.Should().Be(ChangeEventType.DeviceAdded);
         sent.OccurredOn.Should().Be(pending.OccurredOn);
         sent.Data.Should().BeOfType<JsonElement>()
             .Which.GetProperty("tag").GetString().Should().Be("friend#1234");
