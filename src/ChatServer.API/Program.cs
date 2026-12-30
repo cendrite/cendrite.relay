@@ -35,18 +35,6 @@ builder.Services.AddAuthentication(configuration);
 
 builder.Services.ConfigureSignalR();
 
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("AllowElectron", policy =>
-    {
-        var allowedOrigins = configuration.GetSection("AllowedOrigins").Get<string[]>();
-        policy.WithOrigins(allowedOrigins!)
-            .AllowAnyMethod()
-            .AllowCredentials()
-            .AllowAnyHeader();
-    });
-});
-
 builder.Services.AddEndpoints();
 
 builder.Services.AddHealthChecks()
@@ -66,9 +54,6 @@ if (env.IsProduction())
     app.Services.ApplyPendingMigrations();
     app.Services.ClearStaleConnections();
 }
-
-app.UseCors("AllowElectron");
-
 
 if (app.Environment.IsDevelopment())
 {
